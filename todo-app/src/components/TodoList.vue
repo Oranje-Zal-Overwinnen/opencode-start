@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import TodoItem from './TodoItem.vue'
 
 type Todo = {
   id: string
@@ -93,10 +94,12 @@ onMounted(() => {
     </p>
 
     <ul v-else class="todo-items">
-      <li v-for="todo in todos" :key="todo.id" class="todo-item">
-        <span class="todo-text">{{ todo.text }}</span>
-        <button type="button" @click="removeTodo(todo.id)">Verwijderen</button>
-      </li>
+      <TodoItem
+        v-for="todo in todos"
+        :key="todo.id"
+        :todo="todo"
+        @delete="removeTodo"
+      />
     </ul>
   </section>
 </template>
@@ -123,25 +126,6 @@ onMounted(() => {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.todo-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 0.375rem;
-  margin-bottom: 0.5rem;
-}
-
-.todo-item:hover {
-  background: #f5f5f5;
-}
-
-.todo-text {
-  overflow-wrap: anywhere;
 }
 
 .todo-count {
