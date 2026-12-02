@@ -26,16 +26,18 @@ Order: types -> state -> methods -> template. Each task ~30 min-4 h.
       validate `unknown`, fall back to `[]`.
 - [x] `addTodo()`: trim `newText`, ignore empty, `todos.value.push(...)`
       (`todos = ref<Todo[]>`), clear input, persist. `id = crypto.randomUUID()`.
-- [x] `removeTodo(id: string)`: filter out by id, persist.
+- [x] `deleteTodo(id: string)`: filter out by id, persist.
 - [x] Load on `onMounted`; call `saveTodos()` after every mutation.
 
 ## Template
 
 - [x] `<form @submit.prevent="addTodo">` with `v-model="newText"` + Add button.
-- [x] `v-for="todo in todos" :key="todo.id"`; Delete button calls
-      `removeTodo(todo.id)`.
+- [x] `TodoItem` rendered with `v-for`, `:key="todo.id"`, `:todo="todo"`;
+      delete button `type="button"` emits `delete` with `todo.id`;
+      parent `@delete="deleteTodo"`.
 - [x] Show `todoCount`; show an empty state when `todos` is empty.
-- [x] Style todo items with scoped CSS (`<style scoped>`): padding, border, hover.
+- [x] Style todo items with scoped CSS (`<style scoped>`): padding, border, hover
+      (`TodoItem.vue`).
 - [x] Wire `App.vue` to render `<TodoList />` instead of `<HelloWorld />`.
 
 ## Verification
@@ -58,7 +60,7 @@ Order: types -> state -> methods -> template. Each task ~30 min-4 h.
 - `saveTodos()` called after every mutation; no `watch`; save format is
   `JSON.stringify(todos.value)`.
 - `addTodo()` trims, ignores empty, uses `crypto.randomUUID()`, clears input,
-  persists; `removeTodo(id)` filters by id, persists.
+  persists; `deleteTodo(id)` filters by id, persists.
 - `todoCount` is `computed`; empty state when no todos; `v-for` keyed by
   `todo.id`; delete button `type="button"`; no direct DOM manipulation.
 - No props/emits for this standalone component; no `defineProps` needed.

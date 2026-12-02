@@ -44,7 +44,7 @@
 - `loadTodos()`: read `localStorage`, `JSON.parse` in `try/catch`, validate
   `unknown` with a type guard, non-array/invalid/missing data -> `[]`.
 - `addTodo()`: trim, ignore empty, `crypto.randomUUID()`, clear input, persist.
-- `removeTodo(id: string)`: filter by `id`, persist.
+- `deleteTodo(id: string)`: filter by `id`, persist.
 - `todoCount`: `computed(() => todos.value.length)`; empty state when no todos.
 - `<form @submit.prevent="addTodo">`, `v-model`, add button, `v-for` keyed by
   `todo.id`, delete button `type="button"`; no direct DOM manipulation.

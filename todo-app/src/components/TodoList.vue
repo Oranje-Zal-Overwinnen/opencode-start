@@ -62,7 +62,7 @@ function addTodo(): void {
   saveTodos()
 }
 
-function removeTodo(id: string): void {
+function deleteTodo(id: string): void {
   todos.value = todos.value.filter((todo) => todo.id !== id)
   saveTodos()
 }
@@ -98,7 +98,7 @@ onMounted(() => {
         v-for="todo in todos"
         :key="todo.id"
         :todo="todo"
-        @delete="removeTodo"
+        @delete="deleteTodo"
       />
     </ul>
   </section>
